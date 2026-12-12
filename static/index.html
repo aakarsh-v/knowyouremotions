@@ -1,14 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Undertone: read the emotion in a sentence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
-    <h1>Meowmon</h1>
-</body>
+  <header>
+    <span class="brand">Undertone</span>
+    <span id="status" class="status" data-state="checking" role="status">Connecting</span>
+  </header>
 
+  <main>
+    <section class="compose">
+      <h1>What is your sentence really feeling?</h1>
+      <form id="form" novalidate>
+        <label for="text" class="sr-only">Sentence to analyze</label>
+        <textarea id="text" maxlength="2000" rows="5" placeholder="Write a sentence in English"></textarea>
+        <div class="row">
+          <span id="count" class="muted">0 / 2000</span>
+          <button id="submit" type="submit">Read emotion</button>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+
+      <div class="examples">
+        <span class="muted">Or try one</span>
+        <button type="button">I can’t stop smiling, today went perfectly</button>
+        <button type="button">The house feels so empty since you left</button>
+        <button type="button">I am furious that they lied to me again</button>
+        <button type="button">I keep hearing footsteps and I am terrified</button>
+      </div>
+    </section>
+
+    <section class="stage" aria-live="polite">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="verdict">
+        <h2 id="emotion">Waiting for words</h2>
+        <p id="detail" class="muted">The shape changes with the feeling.</p>
+      </div>
+    </section>
+
+    <section class="spectrum">
+      <h3>All six readings</h3>
+      <ul id="bars"></ul>
+    </section>
+
+    <section class="history" id="history" hidden>
+      <div class="row">
+        <h3>Earlier in this visit</h3>
+        <button type="button" id="clear" class="link">Clear</button>
+      </div>
+      <ul id="log"></ul>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
 </html>
