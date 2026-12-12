@@ -20,7 +20,7 @@
       <h1>What is your sentence really feeling?</h1>
       <form id="form" novalidate>
         <label for="text" class="sr-only">Sentence to analyze</label>
-        <textarea id="text" maxlength="2000" rows="5" placeholder="Write a sentence in English"></textarea>
+        <textarea id="text" maxlength="2000" rows="5" placeholder='Describe how you feel in English (e.g., "I feel...")'></textarea>
         <div class="row">
           <span id="count" class="muted">0 / 2000</span>
           <button id="submit" type="submit">Read emotion</button>
@@ -28,12 +28,14 @@
         <p id="error" class="error" role="alert"></p>
       </form>
 
+      <p class="tip"><strong>Best results:</strong> Include <em>"feel"</em> or <em>"feeling"</em> in your sentence (e.g., <em>"I feel happy that I got the job"</em>). Because this model was trained on a focused dataset of explicit emotional phrasing, framing your thought that way produces more accurate predictions.</p>
+
       <div class="examples">
         <span class="muted">Or try one</span>
-        <button type="button">I can’t stop smiling, today went perfectly</button>
+        <button type="button">I feel thrilled that everything went perfectly today</button>
         <button type="button">The house feels so empty since you left</button>
-        <button type="button">I am furious that they lied to me again</button>
-        <button type="button">I keep hearing footsteps and I am terrified</button>
+        <button type="button">I feel furious that they lied to me again</button>
+        <button type="button">I keep hearing footsteps and I feel terrified</button>
       </div>
     </section>
 

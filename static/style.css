@@ -53,6 +53,12 @@ button:focus-visible { outline: 3px solid var(--mood); outline-offset: 3px; }
 #submit:active { transform: scale(.97); }
 #submit:disabled { opacity: .55; cursor: wait; transform: none; }
 .error { color: #d6402b; min-height: 1.6em; margin-top: 6px; font-size: .9rem; }
+.tip {
+  margin-top: 4px; margin-bottom: 16px; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  color: var(--muted); font-size: .88rem; line-height: 1.5;
+}
+.tip strong { color: var(--ink); font-weight: 600; }
 .shake { animation: shake .35s; }
 @keyframes shake { 25% { translate: -7px 0; } 75% { translate: 7px 0; } }
 
